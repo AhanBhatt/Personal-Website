@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff9e9">
   <title>Ahan Bhatt | Software &amp; AI Engineer</title>
-  <meta name="description" content="Ahan Bhatt builds faster GPU inference systems, AI evaluation tools and software for healthcare and commerce. Explore his projects, open source contributions and research.">
+  <meta name="description" content="Ahan Bhatt is a software and AI engineer. His work spans customer deployments, full-stack applications, AI agents, inference and GPU kernels.">
   <meta property="og:title" content="Ahan Bhatt | Software &amp; AI Engineer">
-  <meta property="og:description" content="GPU inference, AI evaluation, and software I shipped for healthcare and commerce.">
+  <meta property="og:description" content="I build software for people in healthcare and commerce, and work on the GPU code that makes AI models faster.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://ahanbhatt.github.io/Personal-Website/assets/coast.webp">
-  <meta property="og:image:alt" content="Pixel Ahan by the Pacific Ocean">
+  <meta property="og:image" content="https://ahanbhatt.github.io/Personal-Website/assets/arcade.webp">
+  <meta property="og:image:alt" content="Ahan in an arcade scene by the Pacific Ocean">
   <link rel="icon" href="assets/crab.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
   <script>
@@ -52,11 +52,12 @@
     <div class="wrap nav-inner">
       <a class="brand" href="#top"><img src="assets/crab.svg" width="42" height="34" alt="">Ahan Bhatt</a>
       <nav id="nav" aria-label="Main">
+        <a href="#timeline">Experience</a>
         <a href="#projects">Projects</a>
         <a href="#open-source">Open Source</a>
-        <a href="#timeline">Experience</a>
         <a href="#pubs">Papers</a>
         <a href="#about">About</a>
+        <a href="#skills">Skills</a>
         <a class="mobile-contact" href="#contact">Contact</a>
       </nav>
       <div class="tools">
@@ -76,135 +77,33 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="name">
-      <div class="scene">
-        <button id="player" aria-label="Say hello to pixel Ahan">
+      <div class="scene" aria-hidden="true">
+        <span class="tile cloud far"></span>
+        <span class="tile cloud near"></span>
+        <span class="tile cloud high"></span>
+        <span class="tile coin first"></span>
+        <span class="tile coin second"></span>
+        <span class="tile coin third"></span>
+        <span class="beacon"></span>
+        <span class="tile head"></span>
+        <span class="tile hand"></span>
+        <svg class="spark s1"><use href="#star"/></svg>
+        <svg class="spark s2"><use href="#star"/></svg>
+        <svg class="spark s3"><use href="#star"/></svg>
+        <svg class="spark s4"><use href="#star"/></svg>
+        <div id="player">
           <span class="player-tag">P1</span>
-          <span class="bubble" role="status"></span>
-        </button>
-        <svg class="spark s1" aria-hidden="true"><use href="#star"/></svg>
-        <svg class="spark s2" aria-hidden="true"><use href="#star"/></svg>
-        <svg class="spark s3" aria-hidden="true"><use href="#star"/></svg>
-        <svg class="spark s4" aria-hidden="true"><use href="#star"/></svg>
+          <span class="bubble"></span>
+        </div>
       </div>
       <div class="wrap intro">
         <a class="status" href="#contact"><i></i>Open to work</a>
         <h1 id="name">Ahan <span>Bhatt</span></h1>
         <p class="role">Software &amp; AI Engineer</p>
-        <p class="lead">I write GPU kernels to speed up language models and build tools to catch the mistakes they make.</p>
+        <p class="lead">I’ve built AI tools for clinicians, connected retail systems and written GPU kernels to make models run faster.</p>
         <div class="actions">
           <a class="button" href="#projects"><svg aria-hidden="true"><use href="#play"/></svg>View projects</a>
           <a class="button paper" href="assets/Ahan_Bhatt_Resume.pdf" download><svg aria-hidden="true"><use href="#download"/></svg>Resume</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section wrap" id="projects">
-      <div class="heading">
-        <h2>
-          <svg class="sprite" viewBox="0 0 26 18" aria-hidden="true">
-            <path fill="#141d36" d="M4 0h6v1h6V0h6v2h2v4h1v4h1v6h-2v2h-5v-2h-2v-2H9v2H7v2H2v-2H0v-6h1V6h1V2h2z"/>
-            <path fill="#afb6f5" d="M4 2h5v1h8V2h5v5h1v4h1v5h-4v-2h-2v-2H8v2H6v2H2v-5h1V7h1z"/>
-            <path fill="#e9e9ff" d="M4 2h5v1h8V2h5v2H4zM3 7h1v4H3z"/>
-            <path fill="#141d36" d="M6 5h2v2h2v2H8v2H6V9H4V7h2zm5 5h4v1h-4z"/>
-            <path fill="#e64037" d="M19 5h3v3h-3z"/><path fill="#ffce38" d="M16 8h3v3h-3z"/>
-          </svg>
-          Selected Projects
-        </h2>
-        <a class="text-link" href="https://github.com/AhanBhatt" target="_blank" rel="noreferrer">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-      <div class="projects">
-        <article class="cartridge pageturn">
-          <div class="cap"><span>GPU inference</span><i aria-hidden="true"></i></div>
-          <a class="preview" href="assets/work/pageturn.webp" aria-label="Enlarge PageTurn preview">
-            <img src="assets/work/pageturn.webp" alt="The PageTurn trace viewer showing two sealed INT8 pages and the active BF16 tail." loading="lazy" width="1280" height="905">
-            <svg aria-hidden="true"><use href="#expand"/></svg>
-          </a>
-          <div class="card-body">
-            <h3><a href="https://github.com/AhanBhatt/PageTurn" target="_blank" rel="noreferrer">PageTurn <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
-            <p>I wanted to know how many long prompts could share one GPU. PageTurn compresses full cache pages to INT8 and keeps the newest tokens in BF16. In a 512 MiB test, it fit four requests where BF16 fit two.</p>
-            <ul class="stack"><li>Triton</li><li>CUDA</li><li>PyTorch</li></ul>
-          </div>
-        </article>
-        <article class="cartridge redline">
-          <div class="cap"><span>CAD review</span><i aria-hidden="true"></i></div>
-          <a class="preview" href="assets/work/redline.webp" aria-label="Enlarge Redline preview">
-            <img src="assets/work/redline.webp" alt="Redline highlights an extra cut on a revised 3D motor mount." loading="lazy" width="1280" height="800">
-            <svg aria-hidden="true"><use href="#expand"/></svg>
-          </a>
-          <div class="card-body">
-            <h3><a href="https://github.com/AhanBhatt/Redline" target="_blank" rel="noreferrer">Redline <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
-            <p>A supplier widens the center bore as requested, but also drills out a mounting hole. Redline checks two STEP files against the buyer’s note, points to the extra cut in 3D, and verifies the fix.</p>
-            <ul class="stack"><li>Python</li><li>STEP</li><li>WebGL</li></ul>
-          </div>
-        </article>
-        <article class="cartridge cacheir">
-          <div class="cap"><span>ML compilers</span><i aria-hidden="true"></i></div>
-          <a class="preview" href="assets/work/cacheir.webp" aria-label="Enlarge CacheIR preview">
-            <img src="assets/work/cacheir.webp" alt="CacheIR speedup over vLLM on Qwen3 and DeepSeek workloads." loading="lazy" width="1280" height="555">
-            <svg aria-hidden="true"><use href="#expand"/></svg>
-          </a>
-          <div class="card-body">
-            <h3><a href="https://github.com/AhanBhatt/CacheIR" target="_blank" rel="noreferrer">CacheIR <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
-            <p>I wrote a compiler and runtime for decoder-only transformers. Across 18 batch-size-one BF16 workloads on Qwen3 and DeepSeek, it delivered a 1.53x geometric mean speedup over vLLM with identical greedy output.</p>
-            <ul class="stack"><li>C++</li><li>CUDA</li><li>Triton</li></ul>
-          </div>
-        </article>
-        <article class="cartridge breakpoint">
-          <div class="cap"><span>LLM evaluation</span><i aria-hidden="true"></i></div>
-          <a class="preview" href="assets/work/breakpoint.webp" aria-label="Enlarge BreakPoint preview">
-            <img src="assets/work/breakpoint.webp" alt="Pass rates for simulated model profiles on the BreakPoint regression suite." loading="lazy" width="1280" height="798">
-            <svg aria-hidden="true"><use href="#expand"/></svg>
-          </a>
-          <div class="card-body">
-            <h3><a href="https://github.com/AhanBhatt/BreakPoint" target="_blank" rel="noreferrer">BreakPoint <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
-            <p>An LLM fails once. How do you catch it the next time? BreakPoint turns failure traces into regression tests. I used 12 traces to build 48 cases, including 36 adversarial variants, ready to run in CI.</p>
-            <ul class="stack"><li>Python</li><li>Pydantic</li><li>DuckDB</li></ul>
-          </div>
-        </article>
-      </div>
-      <details class="archive">
-        <summary>More projects <span>(5)</span></summary>
-        <div class="rows">
-          <a href="https://github.com/AhanBhatt/ReliaGuard-Studio"><strong>ReliaGuard Studio</strong><span>Auditing human reliance on AI across 43,263 interactions</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a href="https://github.com/AhanBhatt/Research-Forge"><strong>Research Forge</strong><span>A research agent that tests hypotheses in a Python sandbox</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a href="https://github.com/AhanBhatt/AI-Meeting-Assistant"><strong>Meeting AI Assistant</strong><span>Live transcription and context from screenshots and documents</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a href="https://github.com/smtmnfg/TSFM"><strong>Time series benchmarks</strong><span>Comparing foundation models on five datasets</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a href="https://github.com/AhanBhatt/Text2KG"><strong>Text2KG</strong><span>Extracting knowledge graphs from text with language models</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        </div>
-      </details>
-    </section>
-
-    <section class="band" id="open-source">
-      <div class="wrap section">
-        <h2>
-          <svg class="sprite" viewBox="0 0 20 20" aria-hidden="true">
-            <path fill="#161f39" d="M6 0h8v2h4v4h2v8h-2v4h-4v2H6v-2H2v-4H0V6h2V2h4z"/>
-            <path fill="#ffc037" d="M6 2h8v2h2v2h2v8h-2v2h-2v2H6v-2H4v-2H2V6h2V4h2z"/>
-            <path fill="#fcf6a5" d="M6 2h8v2H6v2H4v6H2V6h2V4h2z"/>
-            <path fill="#b66021" d="M8 5h4v10H8zM14 14h2v2h-2v2H6v-2h8z"/><path fill="#fff396" d="M10 5h2v9h-2z"/>
-          </svg>
-          Open Source
-        </h2>
-        <div class="contributions">
-          <article>
-            <div class="eyebrow">EwokOS / GPU memory</div>
-            <h3>KudaPool</h3>
-            <p>In my EwokOS fork, I kept model weights and working buffers on the GPU between tokens. With a 128-token prompt and one active request, median time to first token fell from 314 to 47 ms on an RTX 5070 Laptop GPU.</p>
-            <div class="inline">
-              <a class="text-link" href="https://github.com/AhanBhatt/KudaPool">View fork <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-              <a class="text-link" href="https://github.com/AhanBhatt/KudaPool/releases/tag/v1.0">Patch series <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            </div>
-          </article>
-          <article>
-            <div class="eyebrow">EwokOS / Quantization</div>
-            <h3>KudaQuant</h3>
-            <p>I added kernels that read compressed weights directly on the GPU. On the tested matrix shapes, Q8_0 used 73.4% less weight memory than FP32 and Q5_K used 82.8% less. Both the build tools and kernels were merged upstream.</p>
-            <div class="inline">
-              <a class="text-link" href="https://github.com/AhanBhatt/KudaQuant">View fork <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-              <a class="text-link" href="https://github.com/MisaZhu/ewokos.projects/pull/19">PR #19 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-              <a class="text-link" href="https://github.com/MisaZhu/ewokos.projects/pull/20">PR #20 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -225,9 +124,9 @@
             <time>Aug 2024 to Aug 2025</time>
             <h4><a href="https://www.linkedin.com/company/growexx/home/" target="_blank" rel="noreferrer">Growexx</a> <small>[1 year 1 month]</small></h4>
             <strong>Artificial Intelligence Engineer</strong>
-            <p>I built a prior authorization agent for a hospital and pharmacy network. It checked clinical evidence against FHIR records and routed decisions to clinicians. 92.5% of requests passed the first review without a follow-up for missing information.</p>
+            <p>For a hospital and pharmacy network, I built an agent that checks prior authorization requests against patient records and sends them to clinicians for review. In 92.5% of cases, staff had everything they needed on the first pass.</p>
             <details><summary>More about this role</summary>
-              <p>Hybrid retrieval, LangGraph and MCP helped automate checks for 84% of evidence criteria. Staff spent 6.5 active minutes per authorization.</p>
+              <p>I connected the agent to FHIR records using hybrid retrieval, LangGraph and MCP to automate 84% of the evidence checks. Staff spent 6.5 active minutes per authorization.</p>
               <p>For an apparel retailer, I built Temporal workflows that connected customer records, orders, inventory and payments. Each tool call went through a policy check, with exceptions sent to a person.</p>
             </details>
           </article>
@@ -275,6 +174,118 @@
         </div>
       </div>
     </section>
+
+    <section class="band" id="projects">
+      <div class="wrap section">
+        <div class="heading">
+          <h2>
+            <svg class="sprite" viewBox="0 0 26 18" aria-hidden="true">
+              <path fill="#141d36" d="M4 0h6v1h6V0h6v2h2v4h1v4h1v6h-2v2h-5v-2h-2v-2H9v2H7v2H2v-2H0v-6h1V6h1V2h2z"/>
+              <path fill="#afb6f5" d="M4 2h5v1h8V2h5v5h1v4h1v5h-4v-2h-2v-2H8v2H6v2H2v-5h1V7h1z"/>
+              <path fill="#e9e9ff" d="M4 2h5v1h8V2h5v2H4zM3 7h1v4H3z"/>
+              <path fill="#141d36" d="M6 5h2v2h2v2H8v2H6V9H4V7h2zm5 5h4v1h-4z"/>
+              <path fill="#e64037" d="M19 5h3v3h-3z"/><path fill="#ffce38" d="M16 8h3v3h-3z"/>
+            </svg>
+            Selected Projects
+          </h2>
+          <a class="text-link" href="https://github.com/AhanBhatt" target="_blank" rel="noreferrer">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="projects">
+          <article class="cartridge pageturn">
+            <div class="cap">GPU inference</div>
+            <a class="preview" href="assets/work/pageturn.webp" aria-label="Enlarge PageTurn preview">
+              <img src="assets/work/pageturn.webp" alt="The PageTurn trace viewer showing two sealed INT8 pages and the active BF16 tail." loading="lazy" width="1280" height="905">
+              <svg aria-hidden="true"><use href="#expand"/></svg>
+            </a>
+            <div class="card-body">
+              <h3><a href="https://github.com/AhanBhatt/PageTurn" target="_blank" rel="noreferrer">PageTurn <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+              <p>I wanted to know how many long prompts could share one GPU. PageTurn compresses full cache pages to INT8 and keeps the newest tokens in BF16. In a 512 MiB test, it fit four requests where BF16 fit two.</p>
+              <ul class="stack"><li>Triton</li><li>CUDA</li><li>PyTorch</li></ul>
+            </div>
+          </article>
+          <article class="cartridge redline">
+            <div class="cap">CAD review</div>
+            <a class="preview" href="assets/work/redline.webp" aria-label="Enlarge Redline preview">
+              <img src="assets/work/redline.webp" alt="Redline highlights an extra cut on a revised 3D motor mount." loading="lazy" width="1280" height="800">
+              <svg aria-hidden="true"><use href="#expand"/></svg>
+            </a>
+            <div class="card-body">
+              <h3><a href="https://github.com/AhanBhatt/Redline" target="_blank" rel="noreferrer">Redline <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+              <p>A supplier widens the center bore as requested, but also drills out a mounting hole. Redline checks two STEP files against the buyer’s note, points to the extra cut in 3D, and verifies the fix.</p>
+              <ul class="stack"><li>Python</li><li>STEP</li><li>WebGL</li></ul>
+            </div>
+          </article>
+          <article class="cartridge cacheir">
+            <div class="cap">ML compilers</div>
+            <a class="preview" href="assets/work/cacheir-architecture.png" aria-label="Enlarge CacheIR architecture diagram">
+              <img src="assets/work/cacheir-architecture.png" alt="CacheIR architecture showing how a transformer graph compiles into prefill and decode programs for inference." loading="lazy" width="3840" height="2160">
+              <svg aria-hidden="true"><use href="#expand"/></svg>
+            </a>
+            <div class="card-body">
+              <h3><a href="https://github.com/AhanBhatt/CacheIR" target="_blank" rel="noreferrer">CacheIR <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+              <p>I wrote a compiler and runtime for decoder-only transformers. Across 18 batch-size-one BF16 workloads on Qwen3 and DeepSeek, it delivered a 1.53x geometric mean speedup over vLLM with identical greedy output.</p>
+              <ul class="stack"><li>C++</li><li>CUDA</li><li>Triton</li></ul>
+            </div>
+          </article>
+          <article class="cartridge breakpoint">
+            <div class="cap">LLM evaluation</div>
+            <a class="preview" href="assets/work/breakpoint.webp" aria-label="Enlarge BreakPoint preview">
+              <img src="assets/work/breakpoint.webp" alt="Pass rates for simulated model profiles on the BreakPoint regression suite." loading="lazy" width="1280" height="798">
+              <svg aria-hidden="true"><use href="#expand"/></svg>
+            </a>
+            <div class="card-body">
+              <h3><a href="https://github.com/AhanBhatt/BreakPoint" target="_blank" rel="noreferrer">BreakPoint <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+              <p>An LLM fails once. How do you catch it the next time? BreakPoint turns failure traces into regression tests. I used 12 traces to build 48 cases, including 36 adversarial variants, ready to run in CI.</p>
+              <ul class="stack"><li>Python</li><li>Pydantic</li><li>DuckDB</li></ul>
+            </div>
+          </article>
+        </div>
+        <details class="archive">
+          <summary>More projects <span>(5)</span></summary>
+          <div class="rows">
+            <a href="https://github.com/AhanBhatt/ReliaGuard-Studio"><strong>ReliaGuard Studio</strong><span>Auditing human reliance on AI across 43,263 interactions</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://github.com/AhanBhatt/Research-Forge"><strong>Research Forge</strong><span>A research agent that tests hypotheses in a Python sandbox</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://github.com/AhanBhatt/AI-Meeting-Assistant"><strong>Meeting AI Assistant</strong><span>Live transcription and context from screenshots and documents</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://github.com/smtmnfg/TSFM"><strong>Time series benchmarks</strong><span>Comparing foundation models on five datasets</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://github.com/AhanBhatt/Text2KG"><strong>Text2KG</strong><span>Extracting knowledge graphs from text with language models</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section wrap" id="open-source">
+      <h2>
+        <svg class="sprite" viewBox="0 0 20 20" aria-hidden="true">
+          <path fill="#161f39" d="M6 0h8v2h4v4h2v8h-2v4h-4v2H6v-2H2v-4H0V6h2V2h4z"/>
+          <path fill="#ffc037" d="M6 2h8v2h2v2h2v8h-2v2h-2v2H6v-2H4v-2H2V6h2V4h2z"/>
+          <path fill="#fcf6a5" d="M6 2h8v2H6v2H4v6H2V6h2V4h2z"/>
+          <path fill="#b66021" d="M8 5h4v10H8zM14 14h2v2h-2v2H6v-2h8z"/><path fill="#fff396" d="M10 5h2v9h-2z"/>
+        </svg>
+        Open Source
+      </h2>
+      <div class="contributions">
+        <article>
+          <div class="eyebrow">EwokOS / GPU memory</div>
+          <h3>KudaPool</h3>
+          <p>In my EwokOS fork, I kept model weights and working buffers on the GPU between tokens. With a 128-token prompt and one active request, median time to first token fell from 314 to 47 ms on an RTX 5070 Laptop GPU.</p>
+          <div class="inline">
+            <a class="text-link" href="https://github.com/AhanBhatt/KudaPool">View fork <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="text-link" href="https://github.com/AhanBhatt/KudaPool/releases/tag/v1.0">Patch series <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </article>
+        <article>
+          <div class="eyebrow">EwokOS / Quantization</div>
+          <h3>KudaQuant</h3>
+          <p>I added kernels that read compressed weights directly on the GPU. On the tested matrix shapes, Q8_0 used 73.4% less weight memory than FP32 and Q5_K used 82.8% less. Both the build tools and kernels were merged upstream.</p>
+          <div class="inline">
+            <a class="text-link" href="https://github.com/AhanBhatt/KudaQuant">View fork <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="text-link" href="https://github.com/MisaZhu/ewokos.projects/pull/19">PR #19 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="text-link" href="https://github.com/MisaZhu/ewokos.projects/pull/20">PR #20 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section class="band" id="pubs">
       <div class="wrap section">
         <div class="heading">
@@ -301,8 +312,8 @@
         <img src="assets/ahan.jpeg" width="1077" height="1600" alt="Ahan at the Golden Gate Bridge" loading="lazy">
         <div>
           <h2>About me</h2>
-          <p>I’m Ahan, a software and AI engineer with four years of professional experience and an MS in Computer Science and Engineering from UC Santa Cruz.</p>
-          <p>I like problems where a small detail changes the answer. Can a model fit two more requests in the same memory? Did a supplier drill a hole that nobody asked for? Those questions became PageTurn and Redline.</p>
+          <p>I’m a generalist with four years of professional experience and an MS in Computer Science and Engineering from UC Santa Cruz. I like starting with someone’s day at work. What slows them down? Which decisions do they need to make themselves?</p>
+          <p>For fraud investigators, that meant building a way to follow a payment across accounts. For clinicians, it meant finding missing evidence before a request reached their desk. I’m just as happy opening a GPU profiler to figure out why a model is slow.</p>
           <p class="motto">Building Fast, Reliable, and Trustworthy AI Systems</p>
         </div>
       </div>
@@ -327,17 +338,19 @@
         <h3>Skills</h3>
         <dl>
           <dt>Languages</dt><dd>Python, C++, SQL, JavaScript, TypeScript</dd>
+          <dt>Applications</dt><dd>React, Next.js, FastAPI, REST APIs, Temporal, FHIR</dd>
           <dt>ML and LLMs</dt><dd>PyTorch, Transformers, scikit-learn, LangChain, LangGraph, RAG, MCP, LLM evaluation</dd>
           <dt>Systems and compilers</dt><dd>CUDA, Triton, custom IRs, operator fusion, KV caching, quantization, pybind11, CMake</dd>
-          <dt>Backend and data</dt><dd>FastAPI, REST APIs, PostgreSQL, Snowflake, Kafka, Docker, Kubernetes, Linux, Git, CI/CD</dd>
-          <dt>Cloud</dt><dd>AWS EC2, S3, IAM, Lambda, SageMaker, CloudWatch</dd>
+          <dt>Data</dt><dd>PostgreSQL, Snowflake, Neo4j, Kafka</dd>
+          <dt>Deployment</dt><dd>Docker, Kubernetes, Linux, Git, CI/CD, AWS EC2, S3, IAM, Lambda, SageMaker, CloudWatch</dd>
         </dl>
       </section>
     </section>
+
     <section id="contact">
       <div class="wrap section">
         <h2>Let’s talk</h2>
-        <p>I’m looking for my next role in software engineering, ML systems or applied AI.</p>
+        <p>I’m looking for my next role in software or AI engineering. I’m especially interested in forward deployed engineering, inference and GPU kernels.</p>
         <a class="button" href="mailto:bhattahan@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg>bhattahan@gmail.com</a>
         <div class="inline">
           <a class="text-link" href="https://github.com/AhanBhatt">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>

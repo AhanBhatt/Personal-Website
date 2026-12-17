@@ -3,6 +3,7 @@ const menu = document.querySelector('#menu');
 const nav = document.querySelector('#nav');
 const theme = document.querySelector('#theme');
 const audio = document.querySelector('#audio');
+const scene = document.querySelector('.scene');
 const player = document.querySelector('#player');
 const bubble = player.querySelector('.bubble');
 const preview = document.querySelector('dialog');
@@ -43,7 +44,8 @@ const sections = links.map(link => document.querySelector(link.hash));
 let currentSection;
 function markSection() {
   const atBottom = window.innerHeight + window.scrollY >= root.scrollHeight - 1;
-  const active = atBottom ? sections.length - 1 : sections.findIndex(section => {
+  // Skills is nested in About, so the last matching section is the most specific.
+  const active = atBottom ? sections.length - 1 : sections.findLastIndex(section => {
     const box = section.getBoundingClientRect();
     return box.top <= 115 && box.bottom > 115;
   });
@@ -104,20 +106,41 @@ document.addEventListener('click', event => {
   if (event.target.closest('a, summary, #menu')) play([494, 659]);
 });
 
-const greetings = ['Hey, I’m Ahan!', 'Yes, that’s my jacket.', 'Try the night switch!', 'Thanks for stopping by!'];
-let greeting = 0;
-let clearBubble;
-player.addEventListener('click', () => {
-  play([587, 784, 988, 1175]);
-  const line = greeting++ % greetings.length;
-  bubble.textContent = line === 2 && root.dataset.theme === 'night' ? 'Nice night for a walk.' : greetings[line];
+const facts = [
+  'I tried MCP when it first came out.',
+  'I used to predict satellite clock drift.',
+  'I test GPU kernels on my laptop.',
+  'Yes, I own that orange jacket.',
+  'I studied at UC Santa Cruz.',
+  () => root.dataset.theme === 'night' ? 'The sun brings back day mode.' : 'Try the moon for night mode!'
+];
+let lastFact;
+let speechTimer;
+let onScreen = false;
+
+function speak() {
+  const choices = facts.filter(fact => fact !== lastFact);
+  lastFact = choices[Math.floor(Math.random() * choices.length)];
+  bubble.textContent = typeof lastFact === 'function' ? lastFact() : lastFact;
   player.classList.add('talking');
-  clearTimeout(clearBubble);
-  clearBubble = setTimeout(() => {
-    bubble.textContent = '';
-    player.classList.remove('talking');
-  }, 3000);
-});
+  speechTimer = setTimeout(() => scheduleSpeech(6500), 4800);
+}
+
+function scheduleSpeech(delay = 2200) {
+  clearTimeout(speechTimer);
+  bubble.textContent = '';
+  player.classList.remove('talking');
+  const paused = !onScreen || document.hidden;
+  scene.classList.toggle('paused', paused);
+  if (!paused) speechTimer = setTimeout(speak, delay + Math.random() * 3000);
+}
+
+new IntersectionObserver(([entry]) => {
+  onScreen = entry.isIntersecting;
+  scheduleSpeech();
+}).observe(scene);
+document.addEventListener('visibilitychange', () => scheduleSpeech());
+theme.addEventListener('click', () => scheduleSpeech());
 
 if (preview.showModal) {
   document.querySelectorAll('.preview').forEach(link => {
