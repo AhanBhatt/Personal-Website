@@ -2,10 +2,7 @@ const root = document.documentElement;
 const menu = document.querySelector('#menu');
 const nav = document.querySelector('#nav');
 const theme = document.querySelector('#theme');
-const audio = document.querySelector('#audio');
 const scene = document.querySelector('.scene');
-const player = document.querySelector('#player');
-const bubble = player.querySelector('.bubble');
 const preview = document.querySelector('dialog');
 
 root.classList.add('js');
@@ -71,76 +68,18 @@ applyTheme(root.dataset.theme === 'night');
 theme.addEventListener('click', () => {
   applyTheme(root.dataset.theme !== 'night');
   try { localStorage.setItem('coast', root.dataset.theme); } catch {}
-  play(root.dataset.theme === 'night' ? [660, 523, 392] : [392, 523, 660]);
 });
 
-// Only create the audio device after a deliberate click.
-let context;
-let soundOn = false;
-function play(notes) {
-  if (!soundOn) return;
-  if (context.state === 'suspended') context.resume();
-  notes.forEach((hz, i) => {
-    const start = context.currentTime + i * .085;
-    const tone = context.createOscillator();
-    const volume = context.createGain();
-    tone.type = 'square';
-    tone.frequency.value = hz;
-    volume.gain.setValueAtTime(.028, start);
-    volume.gain.exponentialRampToValueAtTime(.0001, start + .135);
-    tone.connect(volume).connect(context.destination);
-    tone.start(start);
-    tone.stop(start + .14);
-  });
-}
-audio.hidden = !window.AudioContext;
-audio.addEventListener('click', () => {
-  context ??= new AudioContext();
-  soundOn = !soundOn;
-  audio.setAttribute('aria-pressed', String(soundOn));
-  audio.title = soundOn ? 'Mute game sounds' : 'Turn on game sounds';
-  icon(audio, soundOn ? 'sound' : 'mute');
-  play([523, 659, 784]);
-});
-document.addEventListener('click', event => {
-  if (event.target.closest('a, summary, #menu')) play([494, 659]);
-});
-
-const facts = [
-  'I tried MCP when it first came out.',
-  'I used to predict satellite clock drift.',
-  'I test GPU kernels on my laptop.',
-  'Yes, I own that orange jacket.',
-  'I studied at UC Santa Cruz.',
-  () => root.dataset.theme === 'night' ? 'The sun brings back day mode.' : 'Try the moon for night mode!'
-];
-let lastFact;
-let speechTimer;
-let onScreen = false;
-
-function speak() {
-  const choices = facts.filter(fact => fact !== lastFact);
-  lastFact = choices[Math.floor(Math.random() * choices.length)];
-  bubble.textContent = typeof lastFact === 'function' ? lastFact() : lastFact;
-  player.classList.add('talking');
-  speechTimer = setTimeout(() => scheduleSpeech(6500), 4800);
-}
-
-function scheduleSpeech(delay = 2200) {
-  clearTimeout(speechTimer);
-  bubble.textContent = '';
-  player.classList.remove('talking');
-  const paused = !onScreen || document.hidden;
-  scene.classList.toggle('paused', paused);
-  if (!paused) speechTimer = setTimeout(speak, delay + Math.random() * 3000);
+let sceneVisible = false;
+function updateMotion() {
+  scene.classList.toggle('paused', !sceneVisible || document.hidden);
 }
 
 new IntersectionObserver(([entry]) => {
-  onScreen = entry.isIntersecting;
-  scheduleSpeech();
+  sceneVisible = entry.isIntersecting;
+  updateMotion();
 }).observe(scene);
-document.addEventListener('visibilitychange', () => scheduleSpeech());
-theme.addEventListener('click', () => scheduleSpeech());
+document.addEventListener('visibilitychange', updateMotion);
 
 if (preview.showModal) {
   document.querySelectorAll('.preview').forEach(link => {

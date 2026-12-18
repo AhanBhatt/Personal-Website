@@ -99,7 +99,7 @@ nav a[aria-current]::after {
 .tools { gap: 4px; }
 .toggle { justify-content: center; width: 40px; height: 42px; font-size: 22px; }
 .toggle:hover { color: var(--blue); }
-[hidden], html:not(.js) .toggle, html:not(.js) #player { display: none; }
+html:not(.js) .toggle { display: none; }
 .button {
   --shade: #e79b1d;
   display: inline-flex;
@@ -190,6 +190,25 @@ nav a[aria-current]::after {
 .high { --x: 1582; --y: 28; --w: 218; --h: 72; --travel: -32%; }
 .high::before { animation-duration: 30s; }
 @keyframes drift { to { transform: translateX(var(--travel)); } }
+
+/* Offset the existing rows of reflected light without moving the shoreline. */
+.ripple { background: var(--water); }
+.ripple::before { animation: ripple 2.8s steps(4) infinite alternate; }
+.horizon { --x: 76; --y: 670; --w: 310; --h: 27; --shift: 6%; }
+.shallows { --x: 179; --y: 700; --w: 141; --h: 50; --shift: -13%; }
+.bay { --x: 880; --y: 692; --w: 93; --h: 22; --shift: 20%; }
+.shore { --x: 1034; --y: 685; --w: 84; --h: 24; --shift: -16%; }
+.shallows::before { animation-delay: -2s; }
+.bay::before { animation-delay: -3.6s; }
+.shore::before {
+  clip-path: polygon(0 0, 65% 0, 65% 40%, 100% 40%, 100% 100%, 0 100%);
+  animation-delay: -1s;
+}
+@keyframes ripple {
+  from { transform: translateX(calc(-1 * var(--shift))); opacity: .55; }
+  50% { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(var(--shift)); opacity: .4; }
+}
 
 .coin { --y: 701; --w: 61; --h: 68; background: var(--water); }
 .first { --x: 1119; }
@@ -283,16 +302,10 @@ h1 span { color: var(--sun); }
   text-wrap: pretty;
 }
 .actions { gap: 20px; margin-top: clamp(22px, 2vw, 34px); }
-#player {
+.player-tag {
   position: absolute;
-  top: 45.5%;
+  bottom: calc(54.5% + 27px);
   left: 73.3%;
-  text-align: center;
-}
-.player-tag, .bubble {
-  position: absolute;
-  left: 0;
-  bottom: calc(100% + 27px);
   transform: translateX(-50%);
   color: var(--line);
   background: var(--sun);
@@ -300,8 +313,9 @@ h1 span { color: var(--sun); }
   border: 3px solid var(--line);
   font: 26px/1.04 var(--pixel);
   box-shadow: 2px 2px var(--line);
+  animation: bob 2.4s steps(4) infinite;
 }
-.player-tag::after, .bubble::after {
+.player-tag::after {
   content: "";
   position: absolute;
   top: calc(100% + 10px);
@@ -312,16 +326,7 @@ h1 span { color: var(--sun); }
   clip-path: polygon(0 0,100% 0,100% 35%,77% 35%,77% 66%,60% 66%,60% 100%,40% 100%,40% 66%,23% 66%,23% 35%,0 35%);
   background: var(--line);
 }
-.player-tag { animation: bob 2.4s steps(4) infinite; }
-[data-theme=night] .player-tag::after, [data-theme=night] .bubble::after { background: var(--sun); }
-.bubble {
-  background: #fff9e9;
-  width: max-content;
-  max-width: 260px;
-  text-wrap: balance;
-  padding: 8px 13px;
-}
-.bubble:empty, #player.talking .player-tag { display: none; }
+[data-theme=night] .player-tag::after { background: var(--sun); }
 .spark {
   position: absolute;
   color: #fffde9;
@@ -578,8 +583,8 @@ html:has(dialog[open]) { overflow: hidden; }
   }
   h1 { font-size: clamp(70px, 19vw, 114px); margin: 12px auto 4px; }
   .role { font-size: clamp(30px, 8vw, 45px); margin-inline: auto; }
-  .player-tag, .bubble { font-size: 21px; bottom: calc(100% + 21px); border-width: 2px; }
-  .player-tag::after, .bubble::after { top: calc(100% + 7px); width: 13px; height: 9px; }
+  .player-tag { font-size: 21px; bottom: calc(54.5% + 21px); border-width: 2px; }
+  .player-tag::after { top: calc(100% + 7px); width: 13px; height: 9px; }
   .s1, .s2 { width: 17px; }
   .projects, .contributions { grid-template-columns: 1fr; gap: 30px; margin-top: 28px; }
   .contributions article + article { border-top: 1px solid var(--rules); padding-top: 28px; }
@@ -593,7 +598,6 @@ html:has(dialog[open]) { overflow: hidden; }
   dd { padding-top: 0; }
   .section { padding-block: 44px; }
   .subsection { padding-top: 28px; margin-top: 32px; }
-  .bubble { max-width: 215px; }
   #contact .section { padding-bottom: 20vw; }
 }
 @media (max-width: 560px) {

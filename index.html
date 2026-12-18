@@ -39,8 +39,6 @@
     <symbol id="download" viewBox="0 0 16 16"><path d="M7 0h2v7h2V5h2v2h-2v2H9v2H7V9H5V7H3V5h2v2h2zM1 10h2v3h10v-3h2v5H1z"/></symbol>
     <symbol id="moon" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M7 1h5v2h-2v4h1v2h2v1h4V8h2v5h-1v2h-2v2h-2v1h-2v1H7v-1H5v-1H3v-2H2v-2H1V7h1V5h1V3h2V2h2zm0 2v1H5v1H4v2H3v6h1v2h2v1h2v1h4v-1h2v-1h2v-2h1v-1h-5v-1H9V8H8V3zM15 1h1v2h2v1h-2v2h-1V4h-2V3h2z"/></symbol>
     <symbol id="sun" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M9 0h2v3H9zM9 17h2v3H9zM0 9h3v2H0zM17 9h3v2h-3zM3 3h2v2H3zM15 15h2v2h-2zM3 15h2v2H3zM15 3h2v2h-2zM7 5h6v2h2v6h-2v2H7v-2H5V7h2zm1 2v1H7v4h1v1h4v-1h1V8h-1V7z"/></symbol>
-    <symbol id="mute" viewBox="0 0 20 20"><path d="M1 7h4V5h2V3h2v14H7v-2H5v-2H1zM12 7h2v2h3V7h2v2h-2v2h2v2h-2v-2h-3v2h-2v-2h2V9h-2z"/></symbol>
-    <symbol id="sound" viewBox="0 0 20 20"><path d="M1 7h4V5h2V3h2v14H7v-2H5v-2H1zM11 7h2v1h1v4h-1v1h-2v-2h1V9h-1zM14 4h2v2h2v2h1v4h-1v2h-2v2h-2v-2h2v-2h1V8h-1V6h-2z"/></symbol>
     <symbol id="mail" viewBox="0 0 18 16"><path fill-rule="evenodd" d="M0 2h18v12H0zm2 2v1h2v1h2v1h2v1h2V7h2V6h2V5h2V4zm0 3v5h14V7h-2v1h-2v1h-2v1H8V9H6V8H4V7z"/></symbol>
     <symbol id="expand" viewBox="0 0 16 16"><path d="M1 1h6v2H3v4H1zm8 0h6v6h-2V3H9zM1 9h2v4h4v2H1zm12 0h2v6H9v-2h4z"/></symbol>
     <symbol id="close" viewBox="0 0 16 16"><path d="M1 1h2v2h2v2h2v2h2V5h2V3h2V1h2v2h-2v2h-2v2H9v2h2v2h2v2h2v2h-2v-2h-2v-2H9V9H7v2H5v2H3v2H1v-2h2v-2h2V9h2V7H5V5H3V3H1z"/></symbol>
@@ -61,9 +59,6 @@
         <a class="mobile-contact" href="#contact">Contact</a>
       </nav>
       <div class="tools">
-        <button class="toggle" id="audio" aria-label="Game sounds" aria-pressed="false" title="Turn on game sounds">
-          <svg aria-hidden="true"><use href="#mute"/></svg>
-        </button>
         <button class="toggle" id="theme" aria-label="Night mode" aria-pressed="false" title="Switch to night">
           <svg aria-hidden="true"><use href="#moon"/></svg>
         </button>
@@ -81,6 +76,10 @@
         <span class="tile cloud far"></span>
         <span class="tile cloud near"></span>
         <span class="tile cloud high"></span>
+        <span class="tile ripple horizon"></span>
+        <span class="tile ripple shallows"></span>
+        <span class="tile ripple bay"></span>
+        <span class="tile ripple shore"></span>
         <span class="tile coin first"></span>
         <span class="tile coin second"></span>
         <span class="tile coin third"></span>
@@ -91,10 +90,7 @@
         <svg class="spark s2"><use href="#star"/></svg>
         <svg class="spark s3"><use href="#star"/></svg>
         <svg class="spark s4"><use href="#star"/></svg>
-        <div id="player">
-          <span class="player-tag">P1</span>
-          <span class="bubble"></span>
-        </div>
+        <span class="player-tag">P1</span>
       </div>
       <div class="wrap intro">
         <a class="status" href="#contact"><i></i>Open to work</a>
