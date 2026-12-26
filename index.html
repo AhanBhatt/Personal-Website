@@ -190,7 +190,7 @@
           <article class="cartridge silvercellar">
             <div class="cap">Film simulation<button type="button" aria-controls="film-demo" hidden>Play animation</button></div>
             <div class="grain-zoom">
-              <video id="film-demo" src="assets/work/silvercellar.mp4" poster="assets/work/silvercellar.webp" width="360" height="360" preload="none" muted loop playsinline controls aria-label="Silvercellar zooms from a glowing street sign into the individual dye clouds in simulated film."></video>
+              <video id="film-demo" src="assets/work/silvercellar.mp4" poster="assets/work/silvercellar.webp" width="512" height="512" preload="none" muted loop playsinline controls aria-label="A continuous zoom into a glowing street sign reveals the colored film grains that make up the image."></video>
             </div>
             <div class="card-body">
               <h3><a href="https://github.com/AhanBhatt/Silvercellar" target="_blank" rel="noreferrer">Silvercellar <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
@@ -270,46 +270,111 @@
           <path fill="#fcf6a5" d="M6 2h8v2H6v2H4v6H2V6h2V4h2z"/>
           <path fill="#b66021" d="M8 5h4v10H8zM14 14h2v2h-2v2H6v-2h8z"/><path fill="#fff396" d="M10 5h2v9h-2z"/>
         </svg>
-        Open Source
+        Open Source Contributions
       </h2>
-      <h3 id="modular-max">Modular MAX</h3>
       <div class="contributions">
-        <article>
-          <div class="eyebrow">Open pull request</div>
-          <h4>Preserving a sampling seed of zero</h4>
-          <p>MAX treated zero as a missing seed and chose a random one, making experiments harder to repeat. My patch preserves zero for both chat and text completions. I added eight regression tests covering both endpoints.</p>
-          <div class="inline">
-            <a class="text-link" href="https://github.com/modular/modular/pull/8114">PR #8114 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <article class="cartridge">
+          <div class="cap"><h3>MTEB</h3><span>Open PR</span></div>
+          <div class="card-body">
+            <h4>Shortlisting documents with MUVERA</h4>
+            <p>I added a search option that shortlists documents before comparing individual tokens. With 200 candidates on NanoSciFact, median CPU search time fell from 131 to 10 ms per query. Ranking quality (nDCG@10) fell from 0.815 to 0.787.</p>
+            <div class="inline">
+              <a class="text-link" href="https://github.com/embeddings-benchmark/mteb/pull/6597">PR #6597 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
           </div>
         </article>
-        <article>
-          <div class="eyebrow">Open pull request</div>
-          <h4>Counting streamed text chunks</h4>
-          <p>When five chunks of text arrived in a single network read, the MAX benchmark counted just one. My patch counts all five without changing how the benchmark measures latency.</p>
-          <div class="inline">
-            <a class="text-link" href="https://github.com/modular/modular/pull/8115">PR #8115 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <article class="cartridge">
+          <div class="cap"><h3>NeuralForecast</h3><span>Open PR</span></div>
+          <div class="card-body">
+            <h4>When does compilation pay off?</h4>
+            <p>I benchmarked three forecasting models on my laptop GPU. In 34 of 36 comparisons, PyTorch ran more training steps per second after compilation. None of the 121-step runs lasted long enough to earn back the compile time.</p>
+            <div class="inline">
+              <a class="text-link" href="https://github.com/Nixtla/neuralforecast/pull/1876">PR #1876 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
           </div>
         </article>
-      </div>
-      <h3 id="ewokos">EwokOS</h3>
-      <div class="contributions">
-        <article>
-          <div class="eyebrow">Fork</div>
-          <h4>KudaPool</h4>
-          <p>I changed how the runtime moves data so model weights and working buffers stay on the GPU between tokens. On my RTX 5070 Laptop GPU, median time to first token fell from 314 to 47 ms for a single 128-token prompt.</p>
-          <div class="inline">
-            <a class="text-link" href="https://github.com/AhanBhatt/KudaPool">View fork <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a class="text-link" href="https://github.com/AhanBhatt/KudaPool/releases/tag/v1.0">Release v1.0 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <article class="cartridge">
+          <div class="cap"><h3>Docling Eval</h3><span>Open PR</span></div>
+          <div class="card-body">
+            <h4>Scoring table layout separately</h4>
+            <p>I changed one amount on a test invoice. The table layout stayed the same, but its score dropped to 87.5%. My patch separates the text and layout scores and fixes a counter that skipped tables in layout-only tests.</p>
+            <div class="inline">
+              <a class="text-link" href="https://github.com/docling-project/docling-eval/pull/226">PR #226 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
           </div>
         </article>
-        <article>
-          <div class="eyebrow">Merged</div>
-          <h4>KudaQuant</h4>
-          <p>I wrote GPU kernels that unpack model weights as they multiply them, so the engine no longer needs a full FP32 copy of each supported matrix. That cuts weight storage by 73.4% for Q8_0 and 82.8% for Q5_K.</p>
-          <div class="inline">
-            <a class="text-link" href="https://github.com/AhanBhatt/KudaQuant">View fork <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a class="text-link" href="https://github.com/MisaZhu/ewokos.projects/pull/19">PR #19 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a class="text-link" href="https://github.com/MisaZhu/ewokos.projects/pull/20">PR #20 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <article class="cartridge fork">
+          <div class="cap"><h3>FastEmbed</h3><span>Fork + review</span></div>
+          <div class="card-body">
+            <h4>Batching ColBERT queries</h4>
+            <p>On my fork, batching 32 queries raised CPU throughput from 120 to 216 queries per second on NanoFiQA2018, with identical top 10 results. I also spotted redundant model calls in a contributor’s PR and verified their fix.</p>
+            <div class="inline">
+              <a class="text-link" href="https://github.com/AhanBhatt/fastembed/commit/75f595f1c417dc5dab5e17541a0a26e22f2ce2ce">My fork <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a class="text-link" href="https://github.com/qdrant/fastembed/pull/1053#issuecomment-8094858729">Review #1053 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="cartridge issue">
+          <div class="cap"><h3>Pydantic AI</h3><span>Issue</span></div>
+          <div class="card-body">
+            <h4>A cache hit from the wrong chat</h4>
+            <p>I ran 100 Prefect flows with a mock model and two conversations that had the same visible messages. In 200 of 400 requests, the cache returned the other chat’s response. I proposed adding the conversation ID to the cache key.</p>
+            <div class="inline">
+              <a class="text-link" href="https://github.com/pydantic/pydantic-ai/issues/19136#issuecomment-8093395992">Issue #19136 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="cartridge issue">
+          <div class="cap"><h3>River</h3><span>Issue</span></div>
+          <div class="card-body">
+            <h4>Missed spikes in prediction errors</h4>
+            <p>I tested River’s FHDDM drift detector on simulated data streams. It caught only 6 of 100 jumps in the error rate, but all 100 drops. I shared the results and proposed tracking accuracy inside the detector.</p>
+            <div class="inline">
+              <a class="text-link" href="https://github.com/online-ml/river/issues/2163#issuecomment-8093455942">Issue #2163 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="cartridge" id="modular-max">
+          <div class="cap"><h3>Modular MAX</h3><span>Open PR</span></div>
+          <div class="card-body">
+            <h4>Preserving a sampling seed of zero</h4>
+            <p>MAX treated zero as a missing seed and chose a random one, making experiments harder to repeat. My patch preserves zero for both chat and text completions. I added eight regression tests covering both endpoints.</p>
+            <div class="inline">
+              <a class="text-link" href="https://github.com/modular/modular/pull/8114">PR #8114 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="cartridge">
+          <div class="cap"><h3>Modular MAX</h3><span>Open PR</span></div>
+          <div class="card-body">
+            <h4>Counting streamed text chunks</h4>
+            <p>When five chunks of text arrived in a single network read, the MAX benchmark counted just one. My patch counts all five without changing how the benchmark measures latency.</p>
+            <div class="inline">
+              <a class="text-link" href="https://github.com/modular/modular/pull/8115">PR #8115 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="cartridge fork" id="ewokos">
+          <div class="cap"><h3>EwokOS</h3><span>Fork</span></div>
+          <div class="card-body">
+            <h4>KudaPool</h4>
+            <p>I changed how the runtime moves data so model weights and working buffers stay on the GPU between tokens. On my RTX 5070 Laptop GPU, median time to first token fell from 314 to 47 ms for a single 128-token prompt.</p>
+            <div class="inline">
+              <a class="text-link" href="https://github.com/AhanBhatt/KudaPool">View fork <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a class="text-link" href="https://github.com/AhanBhatt/KudaPool/releases/tag/v1.0">Release v1.0 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="cartridge merged">
+          <div class="cap"><h3>EwokOS</h3><span>Merged</span></div>
+          <div class="card-body">
+            <h4>KudaQuant</h4>
+            <p>I wrote GPU kernels that unpack model weights as they multiply them, so the engine no longer needs a full FP32 copy of each supported matrix. That cuts weight storage by 73.4% for Q8_0 and 82.8% for Q5_K.</p>
+            <div class="inline">
+              <a class="text-link" href="https://github.com/AhanBhatt/KudaQuant">View fork <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a class="text-link" href="https://github.com/MisaZhu/ewokos.projects/pull/19">PR #19 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a class="text-link" href="https://github.com/MisaZhu/ewokos.projects/pull/20">PR #20 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
           </div>
         </article>
       </div>
