@@ -81,6 +81,62 @@ new IntersectionObserver(([entry]) => {
 }).observe(scene);
 document.addEventListener('visibilitychange', updateMotion);
 
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+document.querySelectorAll('.cap button').forEach(button => {
+  const media = document.getElementById(button.getAttribute('aria-controls'));
+  const poster = media.getAttribute('src');
+  const name = button.closest('article').querySelector('h3').textContent.trim();
+  const isVideo = media instanceof HTMLVideoElement;
+  let visible = false;
+  let enabled = !reducedMotion.matches;
+
+  function label() {
+    const action = enabled ? 'Stop' : 'Play';
+    button.textContent = action;
+    button.setAttribute('aria-label', action + ' ' + name + ' animation');
+  }
+
+  function update() {
+    const playing = visible && enabled && !document.hidden && !preview.open;
+    if (isVideo) {
+      if (playing) {
+        media.play().catch(error => {
+          if (error.name !== 'AbortError') {
+            enabled = false;
+            label();
+          }
+        });
+      } else {
+        media.pause();
+      }
+    } else {
+      // Restore the static preview offscreen so the GIF stops decoding.
+      const src = playing ? media.dataset.gif : poster;
+      if (media.getAttribute('src') !== src) media.src = src;
+    }
+    label();
+  }
+
+  if (isVideo) media.controls = false;
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    enabled = !enabled;
+    update();
+  });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }).observe(media);
+  reducedMotion.addEventListener('change', () => {
+    enabled = !reducedMotion.matches;
+    update();
+  });
+  document.addEventListener('visibilitychange', update);
+  preview.addEventListener('close', update);
+  preview.addEventListener('toggle', update);
+});
+
 if (preview.showModal) {
   document.querySelectorAll('.preview').forEach(link => {
     link.addEventListener('click', event => {

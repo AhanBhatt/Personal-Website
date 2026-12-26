@@ -187,27 +187,40 @@
           <a class="text-link" href="https://github.com/AhanBhatt" target="_blank" rel="noreferrer">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
         <div class="projects">
+          <article class="cartridge silvercellar">
+            <div class="cap">Film simulation<button type="button" aria-controls="film-demo" hidden>Play animation</button></div>
+            <div class="grain-zoom">
+              <video id="film-demo" src="assets/work/silvercellar.mp4" poster="assets/work/silvercellar.webp" width="360" height="360" preload="none" muted loop playsinline controls aria-label="Silvercellar zooms from a glowing street sign into the individual dye clouds in simulated film."></video>
+            </div>
+            <div class="card-body">
+              <h3><a href="https://github.com/AhanBhatt/Silvercellar" target="_blank" rel="noreferrer">Silvercellar <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+              <p>I built Silvercellar to see how different films would capture the glow of the same streetlight. It’s a digital darkroom that runs in your browser or on Windows.</p>
+              <p>Pick from 56 simulated film stocks, compare two prints side by side, then zoom into either one to inspect the grains in 3D. Your photos stay on your device.</p>
+              <a class="text-link" href="https://ahanbhatt.github.io/Silvercellar/" target="_blank" rel="noreferrer">Try the darkroom <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+              <ul class="stack"><li>C++</li><li>WebGPU</li><li>WebAssembly</li><li>CUDA</li></ul>
+            </div>
+          </article>
           <article class="cartridge pageturn">
-            <div class="cap">GPU inference</div>
+            <div class="cap">GPU inference<button type="button" aria-controls="cache-demo" hidden>Play animation</button></div>
             <a class="preview" href="assets/work/pageturn.webp" aria-label="Enlarge PageTurn preview">
-              <img src="assets/work/pageturn.webp" alt="The PageTurn trace viewer showing two sealed INT8 pages and the active BF16 tail." loading="lazy" width="1280" height="905">
+              <img id="cache-demo" src="assets/work/pageturn.webp" data-gif="assets/work/pageturn.gif" alt="PageTurn’s cache viewer showing compressed INT8 pages and the active BF16 tail." loading="lazy" width="1280" height="905">
               <svg aria-hidden="true"><use href="#expand"/></svg>
             </a>
             <div class="card-body">
               <h3><a href="https://github.com/AhanBhatt/PageTurn" target="_blank" rel="noreferrer">PageTurn <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
-              <p>I wanted to know how many long prompts could share one GPU. PageTurn compresses full cache pages to INT8 and keeps the newest tokens in BF16. In a 512 MiB test, it fit four requests where BF16 fit two.</p>
+              <p>Each time a page of the KV cache fills up, PageTurn compresses it to INT8 and starts a new page in BF16. With a 512 MiB cache budget on one GPU, PageTurn handled four requests at once, twice as many as FlashInfer in BF16.</p>
               <ul class="stack"><li>Triton</li><li>CUDA</li><li>PyTorch</li></ul>
             </div>
           </article>
           <article class="cartridge redline">
-            <div class="cap">CAD review</div>
+            <div class="cap">CAD review<button type="button" aria-controls="cad-demo" hidden>Play animation</button></div>
             <a class="preview" href="assets/work/redline.webp" aria-label="Enlarge Redline preview">
-              <img src="assets/work/redline.webp" alt="Redline highlights an extra cut on a revised 3D motor mount." loading="lazy" width="1280" height="800">
+              <img id="cad-demo" src="assets/work/redline.webp" data-gif="assets/work/redline.gif" alt="Redline highlights an extra cut on a revised 3D motor mount." loading="lazy" width="1280" height="800">
               <svg aria-hidden="true"><use href="#expand"/></svg>
             </a>
             <div class="card-body">
               <h3><a href="https://github.com/AhanBhatt/Redline" target="_blank" rel="noreferrer">Redline <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
-              <p>A supplier widens the center bore as requested, but also drills out a mounting hole. Redline checks two STEP files against the buyer’s note, points to the extra cut in 3D, and verifies the fix.</p>
+              <p>Redline checks a revised CAD part against the buyer’s written instructions. In this motor mount, only the center bore was supposed to change. Redline highlights a mounting hole that also grew from 10 to 14 mm so the reviewer can request a correction.</p>
               <ul class="stack"><li>Python</li><li>STEP</li><li>WebGL</li></ul>
             </div>
           </article>
@@ -219,7 +232,7 @@
             </a>
             <div class="card-body">
               <h3><a href="https://github.com/AhanBhatt/CacheIR" target="_blank" rel="noreferrer">CacheIR <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
-              <p>I wrote a compiler and runtime for decoder-only transformers. Across 18 batch-size-one BF16 workloads on Qwen3 and DeepSeek, it delivered a 1.53x geometric mean speedup over vLLM with identical greedy output.</p>
+              <p>CacheIR compiles a language model into two programs, one to read the prompt and one to generate tokens. Across 18 single-request BF16 workloads on an H100, I measured a 1.53x geometric mean speedup over vLLM. Both generated the same tokens with greedy decoding.</p>
               <ul class="stack"><li>C++</li><li>CUDA</li><li>Triton</li></ul>
             </div>
           </article>
@@ -231,7 +244,7 @@
             </a>
             <div class="card-body">
               <h3><a href="https://github.com/AhanBhatt/BreakPoint" target="_blank" rel="noreferrer">BreakPoint <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
-              <p>An LLM fails once. How do you catch it the next time? BreakPoint turns failure traces into regression tests. I used 12 traces to build 48 cases, including 36 adversarial variants, ready to run in CI.</p>
+              <p>BreakPoint turns mistakes by language models into regression tests you can run in CI. I started with 12 public incidents, including a chatbot inventing an airline policy, and generated 36 variations to test whether the same mistakes resurfaced.</p>
               <ul class="stack"><li>Python</li><li>Pydantic</li><li>DuckDB</li></ul>
             </div>
           </article>
@@ -239,11 +252,11 @@
         <details class="archive">
           <summary>More projects <span>(5)</span></summary>
           <div class="rows">
-            <a href="https://github.com/AhanBhatt/ReliaGuard-Studio"><strong>ReliaGuard Studio</strong><span>Auditing human reliance on AI across 43,263 interactions</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a href="https://github.com/AhanBhatt/Research-Forge"><strong>Research Forge</strong><span>A research agent that tests hypotheses in a Python sandbox</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a href="https://github.com/AhanBhatt/AI-Meeting-Assistant"><strong>Meeting AI Assistant</strong><span>Live transcription and context from screenshots and documents</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a href="https://github.com/smtmnfg/TSFM"><strong>Time series benchmarks</strong><span>Comparing foundation models on five datasets</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a href="https://github.com/AhanBhatt/Text2KG"><strong>Text2KG</strong><span>Extracting knowledge graphs from text with language models</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://github.com/AhanBhatt/ReliaGuard-Studio"><strong>ReliaGuard Studio</strong><span>Explore when people followed or questioned AI advice across 43,263 decisions</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://github.com/AhanBhatt/Research-Forge"><strong>Research Forge</strong><span>Test a hypothesis with an agent that runs experiments in a Python sandbox</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://github.com/AhanBhatt/AI-Meeting-Assistant"><strong>AI Meeting Assistant</strong><span>Transcribe meetings live with context from screenshots and documents</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://github.com/smtmnfg/TSFM"><strong>Time series benchmarks</strong><span>Compare five models on forecasting and anomaly detection across five datasets</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://github.com/AhanBhatt/Text2KG"><strong>Text2KG</strong><span>Turn text into a knowledge graph of entities and their relationships</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </details>
       </div>
@@ -259,20 +272,40 @@
         </svg>
         Open Source
       </h2>
+      <h3 id="modular-max">Modular MAX</h3>
       <div class="contributions">
         <article>
-          <div class="eyebrow">EwokOS / GPU memory</div>
-          <h3>KudaPool</h3>
-          <p>In my EwokOS fork, I kept model weights and working buffers on the GPU between tokens. With a 128-token prompt and one active request, median time to first token fell from 314 to 47 ms on an RTX 5070 Laptop GPU.</p>
+          <div class="eyebrow">Open pull request</div>
+          <h4>Preserving a sampling seed of zero</h4>
+          <p>MAX treated zero as a missing seed and chose a random one, making experiments harder to repeat. My patch preserves zero for both chat and text completions. I added eight regression tests covering both endpoints.</p>
           <div class="inline">
-            <a class="text-link" href="https://github.com/AhanBhatt/KudaPool">View fork <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a class="text-link" href="https://github.com/AhanBhatt/KudaPool/releases/tag/v1.0">Patch series <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="text-link" href="https://github.com/modular/modular/pull/8114">PR #8114 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </article>
         <article>
-          <div class="eyebrow">EwokOS / Quantization</div>
-          <h3>KudaQuant</h3>
-          <p>I added kernels that read compressed weights directly on the GPU. On the tested matrix shapes, Q8_0 used 73.4% less weight memory than FP32 and Q5_K used 82.8% less. Both the build tools and kernels were merged upstream.</p>
+          <div class="eyebrow">Open pull request</div>
+          <h4>Counting streamed text chunks</h4>
+          <p>When five chunks of text arrived in a single network read, the MAX benchmark counted just one. My patch counts all five without changing how the benchmark measures latency.</p>
+          <div class="inline">
+            <a class="text-link" href="https://github.com/modular/modular/pull/8115">PR #8115 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </article>
+      </div>
+      <h3 id="ewokos">EwokOS</h3>
+      <div class="contributions">
+        <article>
+          <div class="eyebrow">Fork</div>
+          <h4>KudaPool</h4>
+          <p>I changed how the runtime moves data so model weights and working buffers stay on the GPU between tokens. On my RTX 5070 Laptop GPU, median time to first token fell from 314 to 47 ms for a single 128-token prompt.</p>
+          <div class="inline">
+            <a class="text-link" href="https://github.com/AhanBhatt/KudaPool">View fork <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="text-link" href="https://github.com/AhanBhatt/KudaPool/releases/tag/v1.0">Release v1.0 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </article>
+        <article>
+          <div class="eyebrow">Merged</div>
+          <h4>KudaQuant</h4>
+          <p>I wrote GPU kernels that unpack model weights as they multiply them, so the engine no longer needs a full FP32 copy of each supported matrix. That cuts weight storage by 73.4% for Q8_0 and 82.8% for Q5_K.</p>
           <div class="inline">
             <a class="text-link" href="https://github.com/AhanBhatt/KudaQuant">View fork <svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <a class="text-link" href="https://github.com/MisaZhu/ewokos.projects/pull/19">PR #19 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -334,7 +367,7 @@
         <h3>Skills</h3>
         <dl>
           <dt>Languages</dt><dd>Python, C++, SQL, JavaScript, TypeScript</dd>
-          <dt>Applications</dt><dd>React, Next.js, FastAPI, REST APIs, Temporal, FHIR</dd>
+          <dt>Applications</dt><dd>React, Next.js, FastAPI, REST APIs, Temporal, FHIR, WebGPU, WebAssembly</dd>
           <dt>ML and LLMs</dt><dd>PyTorch, Transformers, scikit-learn, LangChain, LangGraph, RAG, MCP, LLM evaluation</dd>
           <dt>Systems and compilers</dt><dd>CUDA, Triton, custom IRs, operator fusion, KV caching, quantization, pybind11, CMake</dd>
           <dt>Data</dt><dd>PostgreSQL, Snowflake, Neo4j, Kafka</dd>
